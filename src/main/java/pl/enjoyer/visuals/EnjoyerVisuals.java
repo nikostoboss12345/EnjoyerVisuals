@@ -15,7 +15,6 @@ public class EnjoyerVisuals implements ClientModInitializer {
     public static KeyBinding openKey;
     public static LivingEntity target;
     public static long lastHit = 0;
-    private static boolean killHandled = false;
 
     @Override
     public void onInitializeClient() {
@@ -27,7 +26,6 @@ public class EnjoyerVisuals implements ClientModInitializer {
             if (world.isClient && entity instanceof LivingEntity le) {
                 target = le;
                 lastHit = System.currentTimeMillis();
-                killHandled = false;
             }
             return ActionResult.PASS;
         });
@@ -35,18 +33,8 @@ public class EnjoyerVisuals implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (openKey.wasPressed()) mc.setScreen(new ConfigScreen(null));
 
-            if (target != null) {
-                boolean dead = target.isDead() || target.getHealth() <= 0f;
-                if (dead && !killHandled && System.currentTimeMillis() - lastHit < 5000) {
-                    killHandled = true;
-                    KillEffects.trigger(mc, target);
-                }
-                if (System.currentTimeMillis() - lastHit > 6000 || target.isRemoved()) {
-                    if (!killHandled && target.isRemoved() && System.currentTimeMillis() - lastHit < 3000) {
-                        KillEffects.trigger(mc, target);
-                    }
-                    target = null;
-                }
+            if (target != null && (System.currentTimeMillis() - lastHit > 6000 || target.isRemoved())) {
+                target = null;
             }
         });
 
