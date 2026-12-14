@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "enjoyervisuals",
+  "version": "1.0.0",
+  "name": "EnjoyerVisuals",
+  "description": "Dark GUI, viewmodel, target HUD, info HUD, kill sound and kill effect.",
+  "authors": ["Enjoyer"],
+  "environment": "client",
+  "entrypoints": { "client": ["pl.enjoyer.visuals.EnjoyerVisuals"] },
+  "mixins": ["enjoyervisuals.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.4", "java": ">=21", "fabric-api": "*" }
+}
