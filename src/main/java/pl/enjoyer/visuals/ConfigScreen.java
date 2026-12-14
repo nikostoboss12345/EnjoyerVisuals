@@ -7,6 +7,7 @@ import net.minecraft.client.gui.widget.SliderWidget;
 import net.minecraft.text.Text;
 
 import java.util.function.Consumer;
+import java.util.function.DoubleConsumer;
 import java.util.function.Supplier;
 
 public class ConfigScreen extends Screen {
@@ -75,7 +76,7 @@ public class ConfigScreen extends Screen {
         }).dimensions(x, y, 300, 20).build());
     }
 
-    private void slider(int x, int y, String name, double min, double max, Supplier<Number> get, Consumer<Double> set) {
+    private void slider(int x, int y, String name, double min, double max, Supplier<Number> get, DoubleConsumer set) {
         addDrawableChild(new SliderWidget(x, y, 300, 20, Text.empty(), (get.get().doubleValue() - min) / (max - min)) {
             { updateMessage(); }
             @Override protected void updateMessage() {
